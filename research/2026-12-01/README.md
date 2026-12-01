@@ -40,3 +40,7 @@ python -m unittest -v
 ```
 
 Before the initial run the protocol SHA-256 was `b0c43efd44c4266047487302010bf03f05b466eec2706c0741f190f4260aa838`. The R05 follow-up records both the addendum scope and the SHA-256 of its parent readout. Unit tests cover analytic gradients against finite-difference gradients, class ties and conservative uncertainty, all corners of a 4-class box, optional route consistency, and preprocessing/split integrity.
+
+## Follow-up: R07
+
+[Branch-free folded opposite hinges](r07/README.md) were faster than fixed64 but failed the prespecified accuracy gate on both benchmarks. Faster runtime is not a sufficient result.
