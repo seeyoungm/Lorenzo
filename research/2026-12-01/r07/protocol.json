@@ -1,0 +1,14 @@
+{
+  "title": "R07: collapse tied opposite ReLU pairs without input-dependent routing",
+  "hypothesis": "A tied opposite pair expands to two hinge features, but their equal-weight sum equals abs(z). Train after folding; can 48 folded atoms beat a 64-unit standard ReLU model at similar quality?",
+  "models": {"relu64": ["relu", 64], "relu48": ["relu", 48], "fold48": ["abs", 48]},
+  "data": "Frozen R04 example IDs, splits and train-only scaling. Two previously used benchmarks, not a fresh holdout or clinical evidence.",
+  "reference_protocol_sha256": "b0c43efd44c4266047487302010bf03f05b466eec2706c0741f190f4260aa838",
+  "seed_list": [11, 23, 37, 53, 71],
+  "dtype": "float64 throughout",
+  "batches": [1, 32, 128],
+  "timing": "Matched randomized blocks, CPU affinity pinned/one BLAS thread, medians across seeds of p50 and p95 of five-call block means. Includes score and argmax, excludes preprocessing. Expanded function is a diagnostic identity reference, not primary baseline.",
+  "gate": "Zero folded-vs-expanded label differences; fold48 clean accuracy within 0.5 percentage point of relu64 in mean and each seed and paired 95% resampling lower bound at least -0.5 pp; p50 and p95 must each be faster than relu64 per claimed dataset/batch. Fresh test necessary for a general claim.",
+  "bootstrap": "10,000 paired bootstrap draws, resampling test IDs while keeping all five seed observations together; conditional on the fixed trained models and split. No seed tuning.",
+  "training": "Same optimizer, epochs and schedule as reference for all three methods; zero derivative at abs kink; no architecture sweep."
+}

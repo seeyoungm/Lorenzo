@@ -1,0 +1,9 @@
+test_correctness_pairs (test_r07.FoldTests.test_correctness_pairs) ... ok
+test_fold_explicit_expansion_and_kink (test_r07.FoldTests.test_fold_explicit_expansion_and_kink) ... ok
+test_gradient (test_r07.FoldTests.test_gradient) ... ok
+test_resampling_deterministic_and_constant_case (test_r07.FoldTests.test_resampling_deterministic_and_constant_case) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.079s
+
+OK
