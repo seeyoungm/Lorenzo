@@ -1,0 +1,12 @@
+test_all_box_corners_through_dtype_rounding (test_r06.TestGate.test_all_box_corners_through_dtype_rounding) ... ok
+test_empty_noncontiguous_misaligned_and_rejections (test_r06.TestGate.test_empty_noncontiguous_misaligned_and_rejections) ... ok
+test_exact_unified_entry_for_mixed_routes (test_r06.TestGate.test_exact_unified_entry_for_mixed_routes) ... ok
+test_first_winner_exact_tie_and_guard (test_r06.TestGate.test_first_winner_exact_tie_and_guard) ... ok
+test_gate_reference_selection_agreement_on_regular_inputs (test_r06.TestGate.test_gate_reference_selection_agreement_on_regular_inputs) ... ok
+test_nan_and_inf_force_full_even_in_last_nonwinning_class (test_r06.TestGate.test_nan_and_inf_force_full_even_in_last_nonwinning_class) ... ok
+test_tiny_and_extreme_magnitudes (test_r06.TestGate.test_tiny_and_extreme_magnitudes) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.034s
+
+OK

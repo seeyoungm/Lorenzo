@@ -1,0 +1,13 @@
+{
+  "study": "Lorenzo R06: strict native top-2 guard without changing the trained model",
+  "reference_protocol_sha256": "b0c43efd44c4266047487302010bf03f05b466eec2706c0741f190f4260aa838",
+  "radius": 0.75,
+  "epsilon_factor": 16,
+  "dtypes": ["float64", "float32"],
+  "batches": [1, 32, 128],
+  "reference_seeds": [11, 23, 37, 53, 71],
+  "benchmark_updates": "Per-seed/per-batch paired R04 randomized timings; same inputs for each mode, 96 blocks of 5 calls, p95 of block means; CPU pinned, one BLAS thread.",
+  "conditions": "Clean holdout timings and accuracy; evaluate clean and previous R05 middle corruption for agreement.",
+  "gate": "Zero class mismatches against full same weights; compare clean accuracy (candidate no worse than fixed64 -0.5 pp in mean and per seed); both p50/p95 faster than fixed64 and original NumPy selective, results independent by domain/batch/dtype.",
+  "edge": "Tie picks first; ties and values within guard fallback; any NaN/Inf or nonfinite guard/margin fallback; full path preserves NumPy behavior, cannot claim output correctness with NaN/Inf. Positive/negative zero, subnormal, large logits, noncontiguous arrays, and dtype casting separately tested."
+}
