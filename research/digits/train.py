@@ -2,7 +2,6 @@
 from __future__ import annotations
 import argparse
 import hashlib
-import importlib.util
 import json
 import os
 from pathlib import Path
@@ -20,6 +19,7 @@ HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
 sys.path.insert(0,str(ROOT))
 from lorenzo_circuit.compiler import compile_aag, parse_model
+from lorenzo_circuit.pinned import MDAI_SHA256, load_mdai
 
 PROTOCOL=json.loads((HERE/'protocol.json').read_text())
 POWERS=2**np.arange(4)
@@ -172,12 +172,6 @@ def logits(kind,p,x,wires):
     return forward(kind,p,x,local)[0]
 
 
-def load_mdai(path):
-    spec=importlib.util.spec_from_file_location('_week2_independent_math_aig',path)
-    m=importlib.util.module_from_spec(spec);sys.modules[spec.name]=m;spec.loader.exec_module(m)
-    return m.AIG
-
-
 def evaluate_aag(graph,x):
     """Independent parsed AIG, bit-parallel across all observed validation rows.
 
@@ -228,13 +222,13 @@ def main():
     parser.add_argument('--mdai-aig',type=Path,default=ROOT.parent/'December-Math'/'repo_aig.py')
     parser.add_argument('--output',type=Path,default=HERE)
     args=parser.parse_args()
+    AIG=load_mdai(args.mdai_aig).AIG
     out=args.output;out.mkdir(parents=True,exist_ok=True)
     (out/'models').mkdir(exist_ok=True)
     x,y,u,v,indices=split()
     put(out/'split-receipt.json',indices)
-    parser_sha=sha(args.mdai_aig.read_bytes())
+    parser_sha=MDAI_SHA256
     split_sha=sha((out/'split-receipt.json').read_bytes())
-    AIG=load_mdai(args.mdai_aig)
     results={'protocol_sha256':sha((HERE/'protocol.json').read_bytes()),'runner_sha256':sha(Path(__file__).read_bytes()),
              'aig_parser_sha256':parser_sha,'split_sha256':split_sha,
              'python':platform.python_version(),'numpy':np.__version__,'scikit_learn':sklearn.__version__,

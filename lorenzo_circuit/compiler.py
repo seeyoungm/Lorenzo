@@ -193,7 +193,7 @@ def compile_aag(model):
     return g.export(label)
 
 
-def read_model(path):
+def model_from_json_bytes(source):
     def object_pairs(items):
         d = {}
         for k,v in items:
@@ -201,7 +201,11 @@ def read_model(path):
                 raise ValueError(f'duplicate JSON key: {k}')
             d[k] = v
         return d
-    return parse_model(json.loads(path.read_bytes(), object_pairs_hook=object_pairs))
+    return parse_model(json.loads(source, object_pairs_hook=object_pairs))
+
+
+def read_model(path):
+    return model_from_json_bytes(path.read_bytes())
 
 
 def exhaustive_inputs(n):

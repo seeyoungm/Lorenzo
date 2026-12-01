@@ -16,7 +16,7 @@ This is a downstream experiment on the **two frozen validation finalists** from 
 | Threshold-64 | 35,200 / 407 | 35,200 / 407 (0.00% fewer) | 23,034 / 371 (34.56% fewer) |
 | LUT-64 | 35,892 / 412 | 35,764 / 412 (0.36% fewer) | 23,735 / 374 (33.87% fewer) |
 
-All 128 hidden-cut Z3 queries returned UNSAT. ABC CEC reported full-network equivalence on both circuits; the independent flat Z3 queries with a 2.5-second solve budget both returned unknown. The two statuses are not interchangeable. Under the planned Z3-only acceptance gate, the local method is equivalent but misses the 10% reduction target; the larger ABC reductions are a verified-by-ABC baseline and remain unaccepted by the Z3 gate. See [threshold receipt](threshold-report.json) and [LUT receipt](lut-report.json). The next controlled question is whether optimizing the signed accumulation and class selection, not only the hidden LUTs, closes the gap. These are not target FPGA or ZK results.
+All 128 hidden-cut Z3 queries returned UNSAT. ABC CEC reported full-network equivalence on both circuits; the original independent flat Z3 queries with a 2.5-second solve budget both returned unknown. The two statuses are not interchangeable. Under the planned Z3-only acceptance gate, the local method is equivalent but misses the 10% reduction target; the larger ABC reductions are a verified-by-ABC baseline and remain unaccepted by the Z3 gate. See [threshold receipt](threshold-report.json) and [LUT receipt](lut-report.json). The next controlled question is whether optimizing the signed accumulation and class selection, not only the hidden LUTs, closes the gap. These are not target FPGA or ZK results.
 
 ## Reproduce
 
@@ -26,9 +26,33 @@ Use trusted MathDiscoveryAI `dev/mdai/aig.py` from commit `a5f182cbd4fcdd1e9dd3f
 export MDAI_AIG=/path/to/MathDiscoveryAI/dev/mdai/aig.py
 python -m unittest -v research.circuit_opt.test_optimizer
 python -m research.circuit_opt.optimizer research/digits/models/lut-64-s23.json \
-  --mdai-aig "$MDAI_AIG" --abc /path/to/abc --output /tmp/lorenzo-lut-opt
+  --mdai-aig "$MDAI_AIG" --abc /path/to/abc --z3-timeout-ms 10000 --output /tmp/lorenzo-lut-opt
 python -m research.circuit_opt.optimizer research/digits/models/threshold-64-s37.json \
-  --mdai-aig "$MDAI_AIG" --abc /path/to/abc --output /tmp/lorenzo-threshold-opt
+  --mdai-aig "$MDAI_AIG" --abc /path/to/abc --z3-timeout-ms 10000 --output /tmp/lorenzo-threshold-opt
 ```
 
 Regenerate the circuit files locally from these pinned checkpoints. Reports are committed; large AAG files are not. For the local method only, omit `--abc`.
+
+## Review follow-up: optimize the output head and replay the final artifacts
+
+The hidden stage accounts for roughly 2% of the original AND gates. Local LUT search touches only that stage; it is not a realistic way to reach the 10% end-to-end reduction target here. The fixed-width readout is the main opportunity.
+
+| Family | Original AND/depth | Balanced sums only | Balanced sums + ordered winner tree | ABC baseline AND/depth |
+|---|---:|---:|---:|---:|
+| Threshold-64 | 35,200 / 407 | 27,232 / 254 | 27,217 / 129 | 23,034 / 371 |
+| LUT-64 | 35,892 / 412 | 27,805 / 254 | 27,790 / 129 | 23,735 / 374 |
+
+The architecture change crosses 10% on both frozen classifiers without changing training, weights, accumulator width, or class tie policy. ABC still uses fewer ANDs; the balanced design is shallower in this AIG representation. The independent flat Z3 comparison of the ABC variants remained unknown when rerun with a 10-second solver budget; ABC CEC and replay are separate evidence. No inference latency, place-and-route, or ZK result is inferred.
+
+The [balanced receipt](balanced-results.json) includes Z3 checks of the emitted generic adder and score/index merge against independent bit-vector formulas, ordered merge schedules, and the argument that addition modulo the fixed width is associative. The model's score bounds rule out signed overflow, and each equal-score merge chooses the lower-index block. Those local checks and the composition argument are distinct from a one-shot symbolic proof over the serialized 64-input file.
+
+The [threshold replay](threshold-replay.json) and [LUT replay](lut-replay.json) bind the SHA-256 of each actual re-read AAG to its observed comparison against the integer model. Per AAG: 360 fixed validation rows and 3,074 fixed generated sparse/uniform/dense and extreme inputs. This is additional evidence against serialization/wiring errors but is not a formal equivalence proof. The final test remains unscored.
+
+```sh
+python -m research.circuit_opt.balanced --mdai-aig "$MDAI_AIG" --output /tmp/lorenzo-balanced --receipt /tmp/lorenzo-balanced.json
+# Generate reference, MDAI, and ABC with the commands above into the named directories.
+cp /tmp/lorenzo-balanced/lut/balanced.aag /tmp/lorenzo-lut-opt/
+cp /tmp/lorenzo-balanced/threshold/balanced.aag /tmp/lorenzo-threshold-opt/
+python -m research.circuit_opt.replay --family lut --mdai-aig "$MDAI_AIG" --circuits /tmp/lorenzo-lut-opt --output /tmp/lut-replay.json
+python -m research.circuit_opt.replay --family threshold --mdai-aig "$MDAI_AIG" --circuits /tmp/lorenzo-threshold-opt --output /tmp/threshold-replay.json
+```

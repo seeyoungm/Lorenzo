@@ -47,4 +47,4 @@ python -m lorenzo_circuit export research/digits/models/lut-64-s23.json --output
 python research/digits/audit.py
 ```
 
-The initial runner and protocol SHA-256 values, parser identity, split and all per-seed metrics are in `results.json`. Handshake boundaries: final held-out accuracy, target hardware mapping and inference latency are still unmeasured. AIG AND/depth are synthesis-unit proxies. Reducing them must not be described as a measured FPGA or CPU speedup.
+The parser digest is now enforced before the trainer executes its bytes. The original frozen receipts are intentionally preserved; this loader-only change alters the runner hash, not the trained checkpoint hashes. The initial runner and protocol SHA-256 values, parser identity, split and all per-seed metrics are in `results.json`. Handshake boundaries: final held-out accuracy, target hardware mapping and inference latency are still unmeasured. AIG AND/depth are synthesis-unit proxies. Reducing them must not be described as a measured FPGA or CPU speedup.

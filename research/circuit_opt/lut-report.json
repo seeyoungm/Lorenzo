@@ -12,7 +12,7 @@
       "and_count": 35764,
       "depth": 412
     },
-    "search_seconds": 0.14185590299985051,
+    "search_seconds": 0.12807591299997512,
     "cut_statuses": [
       "unsat",
       "unsat",
@@ -88,9 +88,10 @@
       "and_count": 23735,
       "depth": 374
     },
-    "optimization_and_cec_seconds": 12.301232293000112,
+    "optimization_and_cec_seconds": 9.917862805999903,
     "z3_whole_miter": "unknown",
     "abc_cec_equivalent": true,
-    "aag_sha256": "fc429c9f1610b8f36b2a7960b1c358a32b9dd52243aefa62e35d8ad3dfa35242"
+    "aag_sha256": "fc429c9f1610b8f36b2a7960b1c358a32b9dd52243aefa62e35d8ad3dfa35242",
+    "z3_timeout_ms": 10000
   }
 }

@@ -3,27 +3,15 @@ import argparse
 import ctypes
 import ctypes.util
 from hashlib import sha256
-from importlib.util import module_from_spec, spec_from_file_location
 from itertools import permutations, product
 import json
 from pathlib import Path
 import subprocess
-import sys
 import time
 
 from lorenzo_circuit.compiler import Graph, bits, compile_aag, read_model
 
-PIN = '7e869748a1b04d2f45a681286263d9cdf2a9c20d66ba7a403797fb1836fa65a1'
-
-
-def load_mdai(path):
-    if sha256(path.read_bytes()).hexdigest() != PIN:
-        raise ValueError('MathDiscoveryAI source does not match the pinned AAG implementation')
-    spec = spec_from_file_location('_lorenzo_w3_mdai',path)
-    m = module_from_spec(spec)
-    sys.modules[spec.name] = m
-    spec.loader.exec_module(m)
-    return m
+from lorenzo_circuit.pinned import MDAI_SHA256 as PIN, load_mdai
 
 
 def table_choice(unit, mdai):
@@ -241,7 +229,7 @@ def evaluate(model_file, mdai, output, abc=None, timeout=2500):
             (output/'abc.log').write_text(log)
             status=miter(source,text,timeout)
             report['abc']={'status':'ran','metrics':metrics(mdai,text),'optimization_and_cec_seconds':elapsed,
-                           'z3_whole_miter':status,'abc_cec_equivalent':'Networks are equivalent' in log,
+                           'z3_whole_miter':status,'z3_timeout_ms':timeout,'abc_cec_equivalent':'Networks are equivalent' in log,
                            'aag_sha256':sha256(text.encode()).hexdigest()}
         except (OSError,ValueError,subprocess.SubprocessError) as e:
             report['abc']={'status':'blocked','reason':str(e)}
