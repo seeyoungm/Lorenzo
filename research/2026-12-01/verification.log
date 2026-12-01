@@ -1,0 +1,10 @@
+test_holdout_and_shift (test_run.Tests.test_holdout_and_shift) ... ok
+test_optional_analytic_grad (test_run.Tests.test_optional_analytic_grad) ... ok
+test_optional_routes_mixed_and_bounds (test_run.Tests.test_optional_routes_mixed_and_bounds) ... ok
+test_random_box_corners_cannot_flip_certified_winner (test_run.Tests.test_random_box_corners_cannot_flip_certified_winner) ... ok
+test_strict_tie_and_uncertainty (test_run.Tests.test_strict_tie_and_uncertainty) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.031s
+
+OK

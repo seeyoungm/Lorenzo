@@ -1,0 +1,490 @@
+{
+  "addendum": {
+    "scope": "Exploratory R05 follow-up, defined after observing original shift accuracy",
+    "intervention_1": "Same noise and clean-trained models, but apply noise only to raw pixels with training SD >=0.5 on scale 0..16",
+    "intervention_2": "Full-frame noisy standardized features clipped to [-5,5]; compare clip effect on clean heldout as well",
+    "no_retraining_under_shift": true
+  },
+  "prior_sha256": "63f2558f46c83cd77c4a5fbfae41a52c8ae1fd1d091304e583afbc1b66b2511c",
+  "rare_pixel_indices": [
+    0,
+    8,
+    16,
+    23,
+    24,
+    31,
+    32,
+    39,
+    40,
+    47,
+    48,
+    56
+  ],
+  "seeds": [
+    {
+      "seed": 11,
+      "conditions": {
+        "clean": {
+          "n": 450,
+          "certified": 435,
+          "errors_on_certified": 10,
+          "errors_on_fallback": 5,
+          "correct_total": 435,
+          "correct_total_fixed32": 433
+        },
+        "clean_clip": {
+          "n": 450,
+          "certified": 436,
+          "errors_on_certified": 10,
+          "errors_on_fallback": 5,
+          "correct_total": 435,
+          "correct_total_fixed32": 434
+        },
+        "full_noise_0": {
+          "n": 450,
+          "certified": 386,
+          "errors_on_certified": 289,
+          "errors_on_fallback": 50,
+          "correct_total": 111,
+          "correct_total_fixed32": 107
+        },
+        "variable_pixel_noise_0": {
+          "n": 450,
+          "certified": 418,
+          "errors_on_certified": 19,
+          "errors_on_fallback": 11,
+          "correct_total": 420,
+          "correct_total_fixed32": 416
+        },
+        "full_noise_clip_0": {
+          "n": 450,
+          "certified": 291,
+          "errors_on_certified": 86,
+          "errors_on_fallback": 74,
+          "correct_total": 290,
+          "correct_total_fixed32": 259
+        },
+        "full_noise_1": {
+          "n": 450,
+          "certified": 393,
+          "errors_on_certified": 337,
+          "errors_on_fallback": 46,
+          "correct_total": 67,
+          "correct_total_fixed32": 71
+        },
+        "variable_pixel_noise_1": {
+          "n": 450,
+          "certified": 353,
+          "errors_on_certified": 61,
+          "errors_on_fallback": 47,
+          "correct_total": 342,
+          "correct_total_fixed32": 331
+        },
+        "full_noise_clip_1": {
+          "n": 450,
+          "certified": 282,
+          "errors_on_certified": 134,
+          "errors_on_fallback": 106,
+          "correct_total": 210,
+          "correct_total_fixed32": 198
+        },
+        "full_noise_2": {
+          "n": 450,
+          "certified": 408,
+          "errors_on_certified": 360,
+          "errors_on_fallback": 38,
+          "correct_total": 52,
+          "correct_total_fixed32": 59
+        },
+        "variable_pixel_noise_2": {
+          "n": 450,
+          "certified": 311,
+          "errors_on_certified": 118,
+          "errors_on_fallback": 93,
+          "correct_total": 239,
+          "correct_total_fixed32": 238
+        },
+        "full_noise_clip_2": {
+          "n": 450,
+          "certified": 267,
+          "errors_on_certified": 155,
+          "errors_on_fallback": 137,
+          "correct_total": 158,
+          "correct_total_fixed32": 159
+        }
+      }
+    },
+    {
+      "seed": 23,
+      "conditions": {
+        "clean": {
+          "n": 450,
+          "certified": 429,
+          "errors_on_certified": 5,
+          "errors_on_fallback": 7,
+          "correct_total": 438,
+          "correct_total_fixed32": 434
+        },
+        "clean_clip": {
+          "n": 450,
+          "certified": 429,
+          "errors_on_certified": 5,
+          "errors_on_fallback": 7,
+          "correct_total": 438,
+          "correct_total_fixed32": 433
+        },
+        "full_noise_0": {
+          "n": 450,
+          "certified": 371,
+          "errors_on_certified": 276,
+          "errors_on_fallback": 61,
+          "correct_total": 113,
+          "correct_total_fixed32": 122
+        },
+        "variable_pixel_noise_0": {
+          "n": 450,
+          "certified": 411,
+          "errors_on_certified": 14,
+          "errors_on_fallback": 11,
+          "correct_total": 425,
+          "correct_total_fixed32": 420
+        },
+        "full_noise_clip_0": {
+          "n": 450,
+          "certified": 312,
+          "errors_on_certified": 44,
+          "errors_on_fallback": 63,
+          "correct_total": 343,
+          "correct_total_fixed32": 324
+        },
+        "full_noise_1": {
+          "n": 450,
+          "certified": 394,
+          "errors_on_certified": 332,
+          "errors_on_fallback": 45,
+          "correct_total": 73,
+          "correct_total_fixed32": 83
+        },
+        "variable_pixel_noise_1": {
+          "n": 450,
+          "certified": 350,
+          "errors_on_certified": 55,
+          "errors_on_fallback": 46,
+          "correct_total": 349,
+          "correct_total_fixed32": 338
+        },
+        "full_noise_clip_1": {
+          "n": 450,
+          "certified": 282,
+          "errors_on_certified": 81,
+          "errors_on_fallback": 94,
+          "correct_total": 275,
+          "correct_total_fixed32": 259
+        },
+        "full_noise_2": {
+          "n": 450,
+          "certified": 403,
+          "errors_on_certified": 349,
+          "errors_on_fallback": 38,
+          "correct_total": 63,
+          "correct_total_fixed32": 66
+        },
+        "variable_pixel_noise_2": {
+          "n": 450,
+          "certified": 312,
+          "errors_on_certified": 112,
+          "errors_on_fallback": 83,
+          "correct_total": 255,
+          "correct_total_fixed32": 247
+        },
+        "full_noise_clip_2": {
+          "n": 450,
+          "certified": 254,
+          "errors_on_certified": 115,
+          "errors_on_fallback": 134,
+          "correct_total": 201,
+          "correct_total_fixed32": 189
+        }
+      }
+    },
+    {
+      "seed": 37,
+      "conditions": {
+        "clean": {
+          "n": 450,
+          "certified": 431,
+          "errors_on_certified": 8,
+          "errors_on_fallback": 3,
+          "correct_total": 439,
+          "correct_total_fixed32": 435
+        },
+        "clean_clip": {
+          "n": 450,
+          "certified": 432,
+          "errors_on_certified": 8,
+          "errors_on_fallback": 3,
+          "correct_total": 439,
+          "correct_total_fixed32": 435
+        },
+        "full_noise_0": {
+          "n": 450,
+          "certified": 383,
+          "errors_on_certified": 277,
+          "errors_on_fallback": 58,
+          "correct_total": 115,
+          "correct_total_fixed32": 121
+        },
+        "variable_pixel_noise_0": {
+          "n": 450,
+          "certified": 414,
+          "errors_on_certified": 13,
+          "errors_on_fallback": 15,
+          "correct_total": 422,
+          "correct_total_fixed32": 417
+        },
+        "full_noise_clip_0": {
+          "n": 450,
+          "certified": 304,
+          "errors_on_certified": 77,
+          "errors_on_fallback": 72,
+          "correct_total": 301,
+          "correct_total_fixed32": 260
+        },
+        "full_noise_1": {
+          "n": 450,
+          "certified": 399,
+          "errors_on_certified": 339,
+          "errors_on_fallback": 41,
+          "correct_total": 70,
+          "correct_total_fixed32": 71
+        },
+        "variable_pixel_noise_1": {
+          "n": 450,
+          "certified": 342,
+          "errors_on_certified": 61,
+          "errors_on_fallback": 62,
+          "correct_total": 327,
+          "correct_total_fixed32": 320
+        },
+        "full_noise_clip_1": {
+          "n": 450,
+          "certified": 300,
+          "errors_on_certified": 123,
+          "errors_on_fallback": 96,
+          "correct_total": 231,
+          "correct_total_fixed32": 216
+        },
+        "full_noise_2": {
+          "n": 450,
+          "certified": 415,
+          "errors_on_certified": 367,
+          "errors_on_fallback": 27,
+          "correct_total": 56,
+          "correct_total_fixed32": 56
+        },
+        "variable_pixel_noise_2": {
+          "n": 450,
+          "certified": 313,
+          "errors_on_certified": 128,
+          "errors_on_fallback": 88,
+          "correct_total": 234,
+          "correct_total_fixed32": 223
+        },
+        "full_noise_clip_2": {
+          "n": 450,
+          "certified": 272,
+          "errors_on_certified": 142,
+          "errors_on_fallback": 124,
+          "correct_total": 184,
+          "correct_total_fixed32": 175
+        }
+      }
+    },
+    {
+      "seed": 53,
+      "conditions": {
+        "clean": {
+          "n": 450,
+          "certified": 438,
+          "errors_on_certified": 7,
+          "errors_on_fallback": 5,
+          "correct_total": 438,
+          "correct_total_fixed32": 438
+        },
+        "clean_clip": {
+          "n": 450,
+          "certified": 438,
+          "errors_on_certified": 7,
+          "errors_on_fallback": 5,
+          "correct_total": 438,
+          "correct_total_fixed32": 438
+        },
+        "full_noise_0": {
+          "n": 450,
+          "certified": 368,
+          "errors_on_certified": 265,
+          "errors_on_fallback": 69,
+          "correct_total": 116,
+          "correct_total_fixed32": 128
+        },
+        "variable_pixel_noise_0": {
+          "n": 450,
+          "certified": 409,
+          "errors_on_certified": 13,
+          "errors_on_fallback": 14,
+          "correct_total": 423,
+          "correct_total_fixed32": 419
+        },
+        "full_noise_clip_0": {
+          "n": 450,
+          "certified": 310,
+          "errors_on_certified": 65,
+          "errors_on_fallback": 66,
+          "correct_total": 319,
+          "correct_total_fixed32": 319
+        },
+        "full_noise_1": {
+          "n": 450,
+          "certified": 392,
+          "errors_on_certified": 325,
+          "errors_on_fallback": 46,
+          "correct_total": 79,
+          "correct_total_fixed32": 85
+        },
+        "variable_pixel_noise_1": {
+          "n": 450,
+          "certified": 345,
+          "errors_on_certified": 67,
+          "errors_on_fallback": 55,
+          "correct_total": 328,
+          "correct_total_fixed32": 320
+        },
+        "full_noise_clip_1": {
+          "n": 450,
+          "certified": 282,
+          "errors_on_certified": 102,
+          "errors_on_fallback": 113,
+          "correct_total": 235,
+          "correct_total_fixed32": 234
+        },
+        "full_noise_2": {
+          "n": 450,
+          "certified": 400,
+          "errors_on_certified": 344,
+          "errors_on_fallback": 43,
+          "correct_total": 63,
+          "correct_total_fixed32": 71
+        },
+        "variable_pixel_noise_2": {
+          "n": 450,
+          "certified": 312,
+          "errors_on_certified": 144,
+          "errors_on_fallback": 84,
+          "correct_total": 222,
+          "correct_total_fixed32": 220
+        },
+        "full_noise_clip_2": {
+          "n": 450,
+          "certified": 265,
+          "errors_on_certified": 135,
+          "errors_on_fallback": 131,
+          "correct_total": 184,
+          "correct_total_fixed32": 178
+        }
+      }
+    },
+    {
+      "seed": 71,
+      "conditions": {
+        "clean": {
+          "n": 450,
+          "certified": 434,
+          "errors_on_certified": 7,
+          "errors_on_fallback": 3,
+          "correct_total": 440,
+          "correct_total_fixed32": 438
+        },
+        "clean_clip": {
+          "n": 450,
+          "certified": 434,
+          "errors_on_certified": 6,
+          "errors_on_fallback": 3,
+          "correct_total": 441,
+          "correct_total_fixed32": 439
+        },
+        "full_noise_0": {
+          "n": 450,
+          "certified": 351,
+          "errors_on_certified": 261,
+          "errors_on_fallback": 80,
+          "correct_total": 109,
+          "correct_total_fixed32": 116
+        },
+        "variable_pixel_noise_0": {
+          "n": 450,
+          "certified": 402,
+          "errors_on_certified": 12,
+          "errors_on_fallback": 15,
+          "correct_total": 423,
+          "correct_total_fixed32": 418
+        },
+        "full_noise_clip_0": {
+          "n": 450,
+          "certified": 287,
+          "errors_on_certified": 47,
+          "errors_on_fallback": 76,
+          "correct_total": 327,
+          "correct_total_fixed32": 321
+        },
+        "full_noise_1": {
+          "n": 450,
+          "certified": 400,
+          "errors_on_certified": 334,
+          "errors_on_fallback": 45,
+          "correct_total": 71,
+          "correct_total_fixed32": 82
+        },
+        "variable_pixel_noise_1": {
+          "n": 450,
+          "certified": 332,
+          "errors_on_certified": 50,
+          "errors_on_fallback": 79,
+          "correct_total": 321,
+          "correct_total_fixed32": 324
+        },
+        "full_noise_clip_1": {
+          "n": 450,
+          "certified": 288,
+          "errors_on_certified": 120,
+          "errors_on_fallback": 105,
+          "correct_total": 225,
+          "correct_total_fixed32": 217
+        },
+        "full_noise_2": {
+          "n": 450,
+          "certified": 409,
+          "errors_on_certified": 354,
+          "errors_on_fallback": 35,
+          "correct_total": 61,
+          "correct_total_fixed32": 68
+        },
+        "variable_pixel_noise_2": {
+          "n": 450,
+          "certified": 305,
+          "errors_on_certified": 129,
+          "errors_on_fallback": 88,
+          "correct_total": 233,
+          "correct_total_fixed32": 233
+        },
+        "full_noise_clip_2": {
+          "n": 450,
+          "certified": 288,
+          "errors_on_certified": 173,
+          "errors_on_fallback": 114,
+          "correct_total": 163,
+          "correct_total_fixed32": 160
+        }
+      }
+    }
+  ]
+}
