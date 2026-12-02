@@ -1,9 +1,11 @@
 from itertools import product
+from pathlib import Path
 from ctypes.util import find_library
 import unittest
 
-from lorenzo_circuit.compiler import parse_model, compile_aag, predict
+from lorenzo_circuit.compiler import parse_model, compile_aag, predict, read_model
 from .balanced import MODES, compile_balanced, primitive_proof, reduce_adjacent
+from .optimizer import miter
 
 
 def scalar_replay(text,rows):
@@ -36,15 +38,33 @@ class BalancedTests(unittest.TestCase):
             self.assertEqual(f['emitted_adder_vs_modular_bvadd'],'unsat')
             self.assertEqual(f['emitted_merge_vs_signed_gt_mux_including_equal_scores'],'unsat')
 
-    def test_exhaustive_odd_number_of_terms_signed_and_ties(self):
+    @staticmethod
+    def signed_tie_model():
         # Scores 0 and 4 tie always; scores 1 and 2 tie always. Depending on
         # the input, ties must be resolved in either half of the tournament.
-        m=parse_model({'schema':'lorenzo-aig/v0','input_count':5,
+        return parse_model({'schema':'lorenzo-aig/v0','input_count':5,
                        'units':[{'kind':'lut','inputs':[j],'table':[0,1]} for j in range(5)],
                        'readout':{'accumulator_bits':6,
                                   'weights':[[1,-3,0,2,0],[-2,2,1,0,-1],[-2,2,1,0,-1],
                                              [1,0,-2,3,0],[1,-3,0,2,0]],
                                   'biases':[-2,1,1,-1,-2]}})
+
+    @unittest.skipUnless(find_library("z3"), "Z3 shared library not installed")
+    def test_whole_serialized_miters_and_output_mutation(self):
+        example=Path(__file__).resolve().parents[2]/'examples'/'threshold-lut.json'
+        for name,m in (('signed-ties', self.signed_tie_model()), ('mixed-units', read_model(example))):
+            reference,_=compile_aag(m)
+            for mode in MODES:
+                with self.subTest(fixture=name,mode=mode):
+                    candidate,_,_=compile_balanced(m,mode)
+                    self.assertEqual(miter(reference,candidate,5000),'unsat')
+                    lines=candidate.splitlines()
+                    output_row=1+m.input_count
+                    lines[output_row]=str(int(lines[output_row])^1)
+                    self.assertEqual(miter(reference,'\n'.join(lines)+'\n',5000),'sat')
+
+    def test_exhaustive_odd_number_of_terms_signed_and_ties(self):
+        m=self.signed_tie_model()
         X=list(product((0,1),repeat=m.input_count))
         expected=[predict(m,x) for x in X]
         self.assertTrue(set(expected)>={0,1,3})

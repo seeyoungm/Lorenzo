@@ -56,3 +56,52 @@ cp /tmp/lorenzo-balanced/threshold/balanced.aag /tmp/lorenzo-threshold-opt/
 python -m research.circuit_opt.replay --family lut --mdai-aig "$MDAI_AIG" --circuits /tmp/lorenzo-lut-opt --output /tmp/lut-replay.json
 python -m research.circuit_opt.replay --family threshold --mdai-aig "$MDAI_AIG" --circuits /tmp/lorenzo-threshold-opt --output /tmp/threshold-replay.json
 ```
+
+## Matched ABC comparison on both readout shapes
+
+The same one-pass ABC recipe, ABC source revision, frozen checkpoint and
+input/output contract are used for both readout shapes. Only the readout
+structure changes. The runner verifies both pre-ABC AAG digests against
+the existing receipts, then reconstructs and re-reads each emitted AAG.
+The outputs in the JSON receipt are compared against the integer model
+on the same validation and generated rows as before. It does not retrain,
+select a different checkpoint, or score the final test.
+
+| Family | Serial before ABC | Serial after ABC | Balanced before ABC | Balanced after ABC | Fewer ANDs vs serial after ABC | Lower depth vs serial after ABC |
+|---|---:|---:|---:|---:|---:|---:|
+| Threshold-64 | 35,200 / 407 | 23,034 / 371 | 27,217 / 129 | **8,120 / 117** | 64.75% | 68.46% |
+| LUT-64 | 35,892 / 412 | 23,735 / 374 | 27,790 / 129 | **8,554 / 119** | 63.96% | 68.18% |
+
+Values are reachable AND gates / AND depth. The balanced source gave ABC
+a better result on both metrics for **these frozen models and this recipe**.
+Both serial-ABC AAG hashes reproduce the previous baseline exactly. A repeat
+of the recipe reproduced all four canonical post-ABC AAGs byte-for-byte. Across
+eight serialized AAGs there were **0 / 27,472** prediction disagreements
+(360 validation and 3,074 generated inputs per AAG). See the
+[comparison receipt](abc-balanced-results.json).
+
+ABC CEC compares each ABC output with its own input. The separate flat
+Z3 queries compare serial vs balanced and each input vs its ABC output.
+All four CEC checks reported equivalence; all six flat Z3 queries returned
+`unknown` with a 10-second solver budget. The Z3-only acceptance gate is
+still unmet for the ABC outputs. The small-model Z3
+regression covers the whole class-output circuit, versus the original
+compiler, for both alternate readout modes. It includes mixed threshold/LUT
+units, a signed tie across the tournament, and flipped output bits that must
+produce SAT.
+
+Reproduce with the pinned parser and ABC above, from a clean output directory:
+
+```sh
+export MDAI_AIG=/path/to/MathDiscoveryAI/dev/mdai/aig.py
+python -m unittest -v research.circuit_opt.test_balanced research.circuit_opt.test_abc_balanced
+python -m research.circuit_opt.abc_balanced --mdai-aig "$MDAI_AIG" \
+  --abc /path/to/abc --abc-timeout 60 --z3-timeout-ms 10000 \
+  --output /tmp/lorenzo-abc-balanced
+```
+
+For the recorded run, ABC was built from the pinned source with
+`make ABC_USE_NO_READLINE=1 OPTFLAGS=-O1`. ABC executable hashes are
+build-specific. ABC embeds a timestamp in binary AIGER comments; compare
+canonical AAG hashes across runs, not raw ABC output binary hashes. None of
+these metrics measure FPGA timing or device resources.
