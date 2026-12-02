@@ -1,0 +1,339 @@
+{
+  "finalists_sha256": "958d9e7b7a7aa2145828c24c5a96ce4a1069455b16ccad5a6cc2efb974980b98",
+  "mdai_parser_sha256": "7e869748a1b04d2f45a681286263d9cdf2a9c20d66ba7a403797fb1836fa65a1",
+  "runner_sha256": "4a0310fc3f57a0153561d3b09a30fb4968b6f895614a515e1eb1caaa350e0dad",
+  "final_test_evaluated": false,
+  "trained_again": false,
+  "results": {
+    "threshold": {
+      "model_checkpoint_sha256": "b19f3bff331ddfb62373404e267749066c74343bec554474db57ffa733ed005a",
+      "source": {
+        "metrics": {
+          "and_count": 35200,
+          "depth": 407
+        },
+        "aag_sha256": "516bb104d3513395f5f78fb6f19cf803bcb65599b6afc5fe8df341573ca094f2",
+        "synthetic_predictions_compared": 1024
+      },
+      "generic_primitive_smt": {
+        "accumulator_bits": 11,
+        "class_index_bits": 4,
+        "emitted_adder_vs_modular_bvadd": "unsat",
+        "emitted_merge_vs_signed_gt_mux_including_equal_scores": "unsat"
+      },
+      "proof_scope": "Compositional over all bitlevel inputs when primitive checks pass; not a global SMT miter result. Unchanged hidden table gates serve as leaves. Tree addition is associative modulo 2^W and the model bounds exclude signed overflow. The same ordered adjacent intervals are reduced by strict signed greater-than, with ties kept to the lower-index interval.",
+      "modes": {
+        "sum_tree": {
+          "metrics": {
+            "and_count": 27232,
+            "depth": 254
+          },
+          "aag_sha256": "157c0deba20247a8a1bc17fd0c79aa9aa42906a72a725cecaadd8de200ae97a3",
+          "compile_seconds": 0.061335,
+          "synthetic_predictions_compared": 1024,
+          "synthetic_disagreements": 0,
+          "full_z3_miter": "not_run",
+          "compositional_status": "proved_by_primitive_unsat_and_stated_composition",
+          "schedule": {
+            "per_class_terms_including_bias": [
+              58,
+              56,
+              58,
+              55,
+              58,
+              57,
+              52,
+              58,
+              52,
+              57
+            ],
+            "ordered_tournament_joins": null
+          }
+        },
+        "balanced": {
+          "metrics": {
+            "and_count": 27217,
+            "depth": 129
+          },
+          "aag_sha256": "9232f1618e66cc31e84e1da3aa5a91e68a04d3ff3f6dc2a98287748c588c57dd",
+          "compile_seconds": 0.059688,
+          "synthetic_predictions_compared": 1024,
+          "synthetic_disagreements": 0,
+          "full_z3_miter": "not_run",
+          "compositional_status": "proved_by_primitive_unsat_and_stated_composition",
+          "schedule": {
+            "per_class_terms_including_bias": [
+              58,
+              56,
+              58,
+              55,
+              58,
+              57,
+              52,
+              58,
+              52,
+              57
+            ],
+            "ordered_tournament_joins": [
+              [
+                [
+                  0
+                ],
+                [
+                  1
+                ]
+              ],
+              [
+                [
+                  2
+                ],
+                [
+                  3
+                ]
+              ],
+              [
+                [
+                  4
+                ],
+                [
+                  5
+                ]
+              ],
+              [
+                [
+                  6
+                ],
+                [
+                  7
+                ]
+              ],
+              [
+                [
+                  8
+                ],
+                [
+                  9
+                ]
+              ],
+              [
+                [
+                  0,
+                  1
+                ],
+                [
+                  2,
+                  3
+                ]
+              ],
+              [
+                [
+                  4,
+                  5
+                ],
+                [
+                  6,
+                  7
+                ]
+              ],
+              [
+                [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                [
+                  4,
+                  5,
+                  6,
+                  7
+                ]
+              ],
+              [
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                [
+                  8,
+                  9
+                ]
+              ]
+            ]
+          }
+        }
+      }
+    },
+    "lut": {
+      "model_checkpoint_sha256": "5e9580db9df3ec29bfdc309bb395fed93382623f415aa0400ac829ef6207a897",
+      "source": {
+        "metrics": {
+          "and_count": 35892,
+          "depth": 412
+        },
+        "aag_sha256": "74b58e88f212b8f94d2f9023e63efd68182bfb97b084d235f41b25ce7948f184",
+        "synthetic_predictions_compared": 1024
+      },
+      "generic_primitive_smt": {
+        "accumulator_bits": 11,
+        "class_index_bits": 4,
+        "emitted_adder_vs_modular_bvadd": "unsat",
+        "emitted_merge_vs_signed_gt_mux_including_equal_scores": "unsat"
+      },
+      "proof_scope": "Compositional over all bitlevel inputs when primitive checks pass; not a global SMT miter result. Unchanged hidden table gates serve as leaves. Tree addition is associative modulo 2^W and the model bounds exclude signed overflow. The same ordered adjacent intervals are reduced by strict signed greater-than, with ties kept to the lower-index interval.",
+      "modes": {
+        "sum_tree": {
+          "metrics": {
+            "and_count": 27805,
+            "depth": 254
+          },
+          "aag_sha256": "22e7995a38123c4bb99796ba4dc0d558a309cc8492a78304f24dcffdba6b9959",
+          "compile_seconds": 0.089093,
+          "synthetic_predictions_compared": 1024,
+          "synthetic_disagreements": 0,
+          "full_z3_miter": "not_run",
+          "compositional_status": "proved_by_primitive_unsat_and_stated_composition",
+          "schedule": {
+            "per_class_terms_including_bias": [
+              58,
+              59,
+              61,
+              53,
+              63,
+              56,
+              61,
+              55,
+              55,
+              55
+            ],
+            "ordered_tournament_joins": null
+          }
+        },
+        "balanced": {
+          "metrics": {
+            "and_count": 27790,
+            "depth": 129
+          },
+          "aag_sha256": "a70673583acce5341851f8d4719658108d5383860e8971ace1c375331ed1eba9",
+          "compile_seconds": 0.063238,
+          "synthetic_predictions_compared": 1024,
+          "synthetic_disagreements": 0,
+          "full_z3_miter": "not_run",
+          "compositional_status": "proved_by_primitive_unsat_and_stated_composition",
+          "schedule": {
+            "per_class_terms_including_bias": [
+              58,
+              59,
+              61,
+              53,
+              63,
+              56,
+              61,
+              55,
+              55,
+              55
+            ],
+            "ordered_tournament_joins": [
+              [
+                [
+                  0
+                ],
+                [
+                  1
+                ]
+              ],
+              [
+                [
+                  2
+                ],
+                [
+                  3
+                ]
+              ],
+              [
+                [
+                  4
+                ],
+                [
+                  5
+                ]
+              ],
+              [
+                [
+                  6
+                ],
+                [
+                  7
+                ]
+              ],
+              [
+                [
+                  8
+                ],
+                [
+                  9
+                ]
+              ],
+              [
+                [
+                  0,
+                  1
+                ],
+                [
+                  2,
+                  3
+                ]
+              ],
+              [
+                [
+                  4,
+                  5
+                ],
+                [
+                  6,
+                  7
+                ]
+              ],
+              [
+                [
+                  0,
+                  1,
+                  2,
+                  3
+                ],
+                [
+                  4,
+                  5,
+                  6,
+                  7
+                ]
+              ],
+              [
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7
+                ],
+                [
+                  8,
+                  9
+                ]
+              ]
+            ]
+          }
+        }
+      }
+    }
+  }
+}

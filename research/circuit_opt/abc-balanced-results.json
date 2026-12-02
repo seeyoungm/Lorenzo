@@ -1,0 +1,200 @@
+{
+  "abc_reference_commit": "4669be7aff551411bb05fe724389300818625205",
+  "abc_executable_sha256": "d6214601e1560432a4c357ccd57e9aa00833a7a4da95051d5b93236eb0bb0e36",
+  "abc_recipe": "read_aiger input.aig; strash; balance; rewrite; refactor; rewrite -z; balance; write_aiger abc.aig",
+  "abc_timeout_s": 60,
+  "z3_timeout_ms": 10000,
+  "mdai_parser_sha256": "7e869748a1b04d2f45a681286263d9cdf2a9c20d66ba7a403797fb1836fa65a1",
+  "finalists_sha256": "958d9e7b7a7aa2145828c24c5a96ce4a1069455b16ccad5a6cc2efb974980b98",
+  "split_sha256": "df338998603f6c2dc59b85813ea565de472dd86db2466fdb2554e7a763417903",
+  "final_test_evaluated": false,
+  "trained_again": false,
+  "results": {
+    "threshold": {
+      "model_sha256": "b19f3bff331ddfb62373404e267749066c74343bec554474db57ffa733ed005a",
+      "circuits": {
+        "serial": {
+          "aag_sha256": "516bb104d3513395f5f78fb6f19cf803bcb65599b6afc5fe8df341573ca094f2",
+          "metrics": {
+            "and_count": 35200,
+            "depth": 407
+          },
+          "replay": {
+            "validation": {
+              "rows": 360,
+              "mismatches": 0,
+              "first": null
+            },
+            "generated": {
+              "rows": 3074,
+              "mismatches": 0,
+              "first": null
+            }
+          }
+        },
+        "serial_abc": {
+          "aag_sha256": "eac199ae3bec1f282d049530f9b976f2d508775df82cfa51a28bb1c6a0bdf333",
+          "metrics": {
+            "and_count": 23034,
+            "depth": 371
+          },
+          "replay": {
+            "validation": {
+              "rows": 360,
+              "mismatches": 0,
+              "first": null
+            },
+            "generated": {
+              "rows": 3074,
+              "mismatches": 0,
+              "first": null
+            }
+          },
+          "abc_cec_vs_source": "equivalent",
+          "input_aig_sha256": "14e1d2202837a88997cb26b07ea34d43ce255bf723c2d44480c2c1bc592b0b9f",
+          "output_aig_sha256": "49ed8c0cb6625e6c85ae18717f05368093e73bf832fb0e433f7836b1d8847af3"
+        },
+        "balanced": {
+          "aag_sha256": "9232f1618e66cc31e84e1da3aa5a91e68a04d3ff3f6dc2a98287748c588c57dd",
+          "metrics": {
+            "and_count": 27217,
+            "depth": 129
+          },
+          "replay": {
+            "validation": {
+              "rows": 360,
+              "mismatches": 0,
+              "first": null
+            },
+            "generated": {
+              "rows": 3074,
+              "mismatches": 0,
+              "first": null
+            }
+          }
+        },
+        "balanced_abc": {
+          "aag_sha256": "ee6ad3026ec057aeaeaf6b3686f7cc30e82644f8e56b235a1a188d43e38f3a6e",
+          "metrics": {
+            "and_count": 8120,
+            "depth": 117
+          },
+          "replay": {
+            "validation": {
+              "rows": 360,
+              "mismatches": 0,
+              "first": null
+            },
+            "generated": {
+              "rows": 3074,
+              "mismatches": 0,
+              "first": null
+            }
+          },
+          "abc_cec_vs_source": "equivalent",
+          "input_aig_sha256": "18291b6123e8bcfc4e381214a265b15901d2e87ccff97b781a97bbbfd3d7fc0c",
+          "output_aig_sha256": "dfe9fd9fa00940078f779212b365a99ff2cbc940ef965c92c9018b83db51319f"
+        }
+      },
+      "flat_z3": {
+        "serial_vs_balanced": "unknown",
+        "serial_vs_serial_abc": "unknown",
+        "balanced_vs_balanced_abc": "unknown"
+      },
+      "prior_serial_abc_exact_match": true
+    },
+    "lut": {
+      "model_sha256": "5e9580db9df3ec29bfdc309bb395fed93382623f415aa0400ac829ef6207a897",
+      "circuits": {
+        "serial": {
+          "aag_sha256": "74b58e88f212b8f94d2f9023e63efd68182bfb97b084d235f41b25ce7948f184",
+          "metrics": {
+            "and_count": 35892,
+            "depth": 412
+          },
+          "replay": {
+            "validation": {
+              "rows": 360,
+              "mismatches": 0,
+              "first": null
+            },
+            "generated": {
+              "rows": 3074,
+              "mismatches": 0,
+              "first": null
+            }
+          }
+        },
+        "serial_abc": {
+          "aag_sha256": "fc429c9f1610b8f36b2a7960b1c358a32b9dd52243aefa62e35d8ad3dfa35242",
+          "metrics": {
+            "and_count": 23735,
+            "depth": 374
+          },
+          "replay": {
+            "validation": {
+              "rows": 360,
+              "mismatches": 0,
+              "first": null
+            },
+            "generated": {
+              "rows": 3074,
+              "mismatches": 0,
+              "first": null
+            }
+          },
+          "abc_cec_vs_source": "equivalent",
+          "input_aig_sha256": "164eb4716f9fcd1065e3d40b3044bf7091f061d7b7276aa18e1a33861c68f050",
+          "output_aig_sha256": "6ac358cb3620259771cf81da949a32cf0585499cf11408ff4625824471cadb64"
+        },
+        "balanced": {
+          "aag_sha256": "a70673583acce5341851f8d4719658108d5383860e8971ace1c375331ed1eba9",
+          "metrics": {
+            "and_count": 27790,
+            "depth": 129
+          },
+          "replay": {
+            "validation": {
+              "rows": 360,
+              "mismatches": 0,
+              "first": null
+            },
+            "generated": {
+              "rows": 3074,
+              "mismatches": 0,
+              "first": null
+            }
+          }
+        },
+        "balanced_abc": {
+          "aag_sha256": "719ac0709d5dc043a302512951401f54b3d5a20eb251a73a9dcf2398f65e89c6",
+          "metrics": {
+            "and_count": 8554,
+            "depth": 119
+          },
+          "replay": {
+            "validation": {
+              "rows": 360,
+              "mismatches": 0,
+              "first": null
+            },
+            "generated": {
+              "rows": 3074,
+              "mismatches": 0,
+              "first": null
+            }
+          },
+          "abc_cec_vs_source": "equivalent",
+          "input_aig_sha256": "e723e11aa706cf7236d06bd13f9e288b917e1a934dd516bc2363faf4df0d1024",
+          "output_aig_sha256": "4f73ba3c930fd41512221b3dec9ed2214cd2b7ef343c2878154f439502db17af"
+        }
+      },
+      "flat_z3": {
+        "serial_vs_balanced": "unknown",
+        "serial_vs_serial_abc": "unknown",
+        "balanced_vs_balanced_abc": "unknown"
+      },
+      "prior_serial_abc_exact_match": true
+    }
+  }
+}
