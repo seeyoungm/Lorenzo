@@ -105,3 +105,9 @@ For the recorded run, ABC was built from the pinned source with
 build-specific. ABC embeds a timestamp in binary AIGER comments; compare
 canonical AAG hashes across runs, not raw ABC output binary hashes. None of
 these metrics measure FPGA timing or device resources.
+
+## Readout cut pilot (AI-proposed vs. fixed rules)
+
+See [matched search and ABC results](readout-cut-pilot.md). The fixed
+Shannon rules remain a competitive baseline; the four AI-proposed rules
+did not have a consistent advantage under a stronger ABC recipe.
