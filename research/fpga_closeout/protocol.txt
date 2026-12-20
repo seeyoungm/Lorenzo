@@ -1,0 +1,8 @@
+Lorenzo closeout: frozen 8x8 handwritten digits classifiers only.
+Models: threshold-64-s37 and lut-64-s23. No retraining, final data not loaded.
+Compare ordinary balanced signed RTL (+ and signed >=, low index wins), original serial+ABC and balanced+ABC (same published one-pass recipe artifacts).
+Same clock, 64 input bits registered, 4 output bits registered; one input-register to output-register cycle, identical wrappers.
+Target LFE5U-25F, CABGA381, speed 6, out of context, 25 MHz constraint. Fixed seeds 1-8. Same synthesizer + nextpnr versions, commands and router for every variant. Post-route internal Fmax estimate, not board measurement.
+Before comparison, fail closed on artifact hash discrepancies or replay mismatches. Compare against integer checkpoint on fixed vectors, including ties where present. Report coverage separately from proof.
+Keep gate: balanced+ABC must use >=15% fewer packed logic cells (TRELLIS_COMB, includes carry cells) than signed RTL for both models and have >= median internal Fmax at unchanged cycle count. Publish mixed or null as research only. Routing/tool failures are inconclusive, not wins. No fit on more than one device implied.
+Execution amendment before observing any routing result: stock ABC9's final mapping refinement stalled in the first two jobs, so use Yosys conventional ABC technology mapping (-noabc9) for all six main netlists. Do not mix tool recipes. Preserve default probe separately; not used in the gate.

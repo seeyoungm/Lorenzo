@@ -1,0 +1,14 @@
+{
+  "threshold": {
+    "model_sha256": "b19f3bff331ddfb62373404e267749066c74343bec554474db57ffa733ed005a",
+    "vectors_count": 6276,
+    "serial_aag_sha256": "eac199ae3bec1f282d049530f9b976f2d508775df82cfa51a28bb1c6a0bdf333",
+    "balanced_aag_sha256": "ee6ad3026ec057aeaeaf6b3686f7cc30e82644f8e56b235a1a188d43e38f3a6e"
+  },
+  "lut": {
+    "model_sha256": "5e9580db9df3ec29bfdc309bb395fed93382623f415aa0400ac829ef6207a897",
+    "vectors_count": 6276,
+    "serial_aag_sha256": "fc429c9f1610b8f36b2a7960b1c358a32b9dd52243aefa62e35d8ad3dfa35242",
+    "balanced_aag_sha256": "719ac0709d5dc043a302512951401f54b3d5a20eb251a73a9dcf2398f65e89c6"
+  }
+}

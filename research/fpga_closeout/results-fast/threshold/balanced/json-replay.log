@@ -1,0 +1,1 @@
+PASS 6276 vectors; {'$scopeinfo': 1, 'LUT4': 4024, 'PFUMX': 1601, 'TRELLIS_FF': 52, 'L6MUX21': 936}

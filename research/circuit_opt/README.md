@@ -111,3 +111,11 @@ these metrics measure FPGA timing or device resources.
 See [matched search and ABC results](readout-cut-pilot.md). The fixed
 Shannon rules remain a competitive baseline; the four AI-proposed rules
 did not have a consistent advantage under a stronger ABC recipe.
+
+## FPGA closeout: speed and area diverged
+
+See the [FPGA closeout and reproduction instructions](../fpga_closeout/README.md).
+Balanced + ABC used more logic cells but achieved higher estimated internal
+clock frequency than the ordinary signed Verilog baseline on both frozen
+digits models. This FPGA comparison does not include a completed serial + ABC
+arm and is not the matched AIG gate-count comparison above.
