@@ -1,0 +1,72 @@
+{
+  "family": "threshold",
+  "model_sha256": "b19f3bff331ddfb62373404e267749066c74343bec554474db57ffa733ed005a",
+  "parser_sha256": "7e869748a1b04d2f45a681286263d9cdf2a9c20d66ba7a403797fb1836fa65a1",
+  "split_sha256": "df338998603f6c2dc59b85813ea565de472dd86db2466fdb2554e7a763417903",
+  "generated_seed": 71103,
+  "final_test_evaluated": false,
+  "scope": "observed replay, not an equivalence proof",
+  "files": {
+    "reference": {
+      "aag_sha256": "516bb104d3513395f5f78fb6f19cf803bcb65599b6afc5fe8df341573ca094f2",
+      "checks": {
+        "validation": {
+          "rows": 360,
+          "mismatches": 0,
+          "first": null
+        },
+        "generated": {
+          "rows": 3074,
+          "mismatches": 0,
+          "first": null
+        }
+      }
+    },
+    "mdai": {
+      "aag_sha256": "ebe25e8f47e2c7dc7ee566d81d4d18e4ff7956d5eb575d5578dad1581ea651dc",
+      "checks": {
+        "validation": {
+          "rows": 360,
+          "mismatches": 0,
+          "first": null
+        },
+        "generated": {
+          "rows": 3074,
+          "mismatches": 0,
+          "first": null
+        }
+      },
+      "direct_z3_miter_2500ms": "unknown"
+    },
+    "balanced": {
+      "aag_sha256": "9232f1618e66cc31e84e1da3aa5a91e68a04d3ff3f6dc2a98287748c588c57dd",
+      "checks": {
+        "validation": {
+          "rows": 360,
+          "mismatches": 0,
+          "first": null
+        },
+        "generated": {
+          "rows": 3074,
+          "mismatches": 0,
+          "first": null
+        }
+      }
+    },
+    "abc": {
+      "aag_sha256": "eac199ae3bec1f282d049530f9b976f2d508775df82cfa51a28bb1c6a0bdf333",
+      "checks": {
+        "validation": {
+          "rows": 360,
+          "mismatches": 0,
+          "first": null
+        },
+        "generated": {
+          "rows": 3074,
+          "mismatches": 0,
+          "first": null
+        }
+      }
+    }
+  }
+}

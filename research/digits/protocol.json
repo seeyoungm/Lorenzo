@@ -1,0 +1,26 @@
+{
+  "project": "Lorenzo circuit Week 2: learn quantized software neurons that compile to AIG",
+  "benchmark": "scikit-learn bundled 8x8 optical digits, 1797 rows, 10 classes",
+  "split": "Stratified deterministic 60/20/20 (final 20% taken first). Final holdout never scored.",
+  "split_seeds": [20261202, 20261203],
+  "preprocess": "Row-major grayscale >= 8 of original 0..16 gives one input bit.",
+  "seeds": [11,23,37],
+  "widths": [32,64],
+  "fan_in": 4,
+  "accumulator_bits": {"32":10,"64":11},
+  "device": "CPU, one BLAS thread, 120 epochs, batch at most 64",
+  "learning_rate": 0.035,
+  "float_control_learning_rate": 0.010,
+  "epoch_count": 120,
+  "quant_logit_divisor": 4,
+  "input_wiring": "Seeded sample of four unique positions per neuron; probabilities sqrt(p*(1-p)) for binary pixel variability in train only; same wiring across threshold and LUT families per width/seed.",
+  "head": "Signed four-bit weights (-8..7), signed eight-bit biases, integer sum, smallest class index wins ties. Quantization active during training, straight-through gradients.",
+  "models": {
+    "threshold": "Trainable latent signs and rounded integer thresholds, straight-through hidden gradients.",
+    "lut": "Independently trained latent coefficients per unit and each of 16 Boolean addresses, straight-through hidden gradients. Random initialization, not generated from a threshold neuron.",
+    "control": "Floating, fully connected one-hidden-layer ReLU MLP with same binary input, width, minibatch order and epoch budget; no circuit claim."
+  },
+  "selection": "For each of threshold and LUT choose width with greatest mean validation exact correct count across all three seeds; tie -> smaller width. Within chosen width take median-validation seed ordered by (correct count, seed), not best seed. Freeze two checkpoints for Week 3; eligibility requires zero software-vs-AAG mismatches on validation.",
+  "model_selection_data": "Validation can select finalists but is not a final unbiased estimate.",
+  "collision_check": "For train/development only, count observed identical bit vectors with different labels and corresponding empirical deterministic accuracy ceiling, not a distribution bound."
+}
